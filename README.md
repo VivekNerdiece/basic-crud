@@ -9,8 +9,8 @@ This is a full-stack CRUD (Create, Read, Update, Delete) application built using
 
 ## 📂 Project Structure
 basic-crud/
-│── frontend/   # React application
-│── backend/    # Express server & APIs
+    ─ frontend/   # React application
+    ─ backend/    # Express server & APIs
 
 ## ⚙️ Features
 - Add new products
