@@ -48,9 +48,9 @@ function App() {
 
   return (
   <div className="container mt-5">
-    <h2 className="text-center mb-4">Product Management</h2>
+    <h2 className="text-center mb-4">Product List</h2>
 
-    {/* Form */}
+    
     <div className="card p-4 mb-4 shadow">
       <div className="row">
         <div className="col-md-5">
@@ -79,44 +79,49 @@ function App() {
       </div>
     </div>
 
-    {/* Table */}
-    <div className="card p-3 shadow">
-      <table className="table table-striped">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+   <div className="card p-3 shadow">
+  <table className="table table-striped table-bordered text-center align-middle">
+    
+    <thead className="table-dark">
+      <tr>
+        <th style={{ width: "40%" }}>Name</th>
+        <th style={{ width: "30%" }}>Price</th>
+        <th style={{ width: "30%" }}>Actions</th>
+      </tr>
+    </thead>
 
-        <tbody>
-          {products.map((p) => (
-            <tr key={p.id}>
-              <td>{p.id}</td>
-              <td>{p.name}</td>
-              <td>₹{p.price}</td>
-              <td>
-                <button
-                  className="btn btn-warning btn-sm me-2"
-                  onClick={() => editProduct(p)}
-                >
-                  Edit
-                </button>
+    <tbody>
+      {products.map((p) => (
+        <tr key={p.id}>
+          
+          <td className="text-start ps-4">{p.name}</td>
 
-                <button
-                  className="btn btn-danger btn-sm"
-                  onClick={() => deleteProduct(p.id)}
-                >
-                  Delete
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          <td>₹{p.price}</td>
+
+          <td>
+            <div className="d-flex justify-content-center gap-2">
+              <button
+                className="btn btn-warning btn-sm"
+                onClick={() => editProduct(p)}
+              >
+                Edit
+              </button>
+
+              <button
+                className="btn btn-danger btn-sm"
+                onClick={() => deleteProduct(p.id)}
+              >
+                Delete
+              </button>
+            </div>
+          </td>
+
+        </tr>
+      ))}
+    </tbody>
+
+  </table>
+</div>
   </div>
 );
 }
